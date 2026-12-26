@@ -661,7 +661,7 @@ class ReplyItemGrpc extends StatelessWidget {
 
     return Material(
       animationDuration: Duration.zero,
-      color: colorScheme.onInverseSurface,
+      color: colorScheme.isDark ? Colors.black : colorScheme.onInverseSurface,
       borderRadius: const BorderRadius.all(Radius.circular(6)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
