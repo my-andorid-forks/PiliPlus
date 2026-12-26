@@ -69,6 +69,7 @@ import 'package:PiliPlus/utils/extension/context_ext.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/max_screen_size.dart';
 import 'package:PiliPlus/utils/mobile_observer.dart';
@@ -1348,16 +1349,28 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         },
         tabs: tabs.map((text) {
           if (text == '评论') {
-            return Obx(() {
-              final count = _videoReplyController.count.value;
-              return Tab(
-                child: Text(
-                  '评论${count == -1 ? '' : ' ${NumUtils.numFormat(count)}'}',
-                  softWrap: false,
-                  overflow: .visible,
-                ),
-              );
-            });
+            return GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onLongPress: () {
+                feedBack();
+                _videoReplyController.onReply(
+                  null,
+                  oid: _videoReplyController.videoCtr.aid,
+                  replyType: _videoReplyController.replyType,
+                  mentionItem: _videoReplyController.mentionItem,
+                );
+              },
+              child: Obx(() {
+                final count = _videoReplyController.count.value;
+                return Tab(
+                  child: Text(
+                    '评论${count == -1 ? '' : ' ${NumUtils.numFormat(count)}'}',
+                    softWrap: false,
+                    overflow: .visible,
+                  ),
+                );
+              }),
+            );
           } else {
             return Tab(
               child: Text(text, softWrap: false, overflow: .visible),
