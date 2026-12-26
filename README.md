@@ -1,3 +1,12 @@
+</div>
+    <p>在原版基础上删除评论图标，发评论长按简介旁边的评论</p>
+    <p>固定图标为白底粉色</p>
+    <p>深色模式的评论区楼中楼背景改为黑色</p>
+<br/>
+</div>
+
+
+
 <div align="center">
     <img width="200" height="200" src="assets/images/logo/logo.png">
 </div>
