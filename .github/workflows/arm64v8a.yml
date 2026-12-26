@@ -1,4 +1,4 @@
-name: Build
+name: arm64v8a
 
 on:
     # pull_request:
